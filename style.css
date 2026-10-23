@@ -57,3 +57,11 @@ a:hover {
     margin-top: 10px;
     font-size: 12px;
 }
+.sommaire {
+    margin-bottom: 50px;
+}
+
+.sommaire ul {
+    list-style: none;
+    padding-left: 0;
+}
