@@ -59,9 +59,35 @@ a:hover {
 }
 .sommaire {
     margin-bottom: 50px;
+    position : sticky;
+    top: 40px;
 }
 
 .sommaire ul {
     list-style: none;
     padding-left: 0;
+}
+
+.page-projet {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 60px;
+    align-items: start;
+}
+
+.page-projet article {
+    max-width: 800px;
+    line-height: 1.6;
+}
+
+.page-projet article h2 {
+    margin-top: 40px;
+    scroll-margin-top: 40px;
+}
+
+.page-projet article h2:first-child {
+    margin-top: 0;
+}
+html {
+    scroll-behavior: smooth;
 }
