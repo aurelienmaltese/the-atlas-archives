@@ -2,7 +2,13 @@ body {
     background-color: #f2efe8;
     color: #202020;
     font-family: "Courier New", monospace;
-    margin: 50px;
+    margin: 0;
+    padding: 48px 48px 16px;
+    box-sizing: border-box;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
 }
 header {
     padding-bottom: 5px;
@@ -16,6 +22,7 @@ h1 {
 main {
     margin-top: 5px;
     margin-bottom: 10px;
+    flex: 1;
 }
 
 h2 {
@@ -31,6 +38,8 @@ li {
 footer {
     padding-top: 15px;
     font-size: 12px;
+    text-align: center;
+    margin-top: 20px;
 }
 
 a {
