@@ -2,10 +2,10 @@ body {
     background-color: #f2efe8;
     color: #202020;
     font-family: "Courier New", monospace;
-    margin: 80px;
+    margin: 50px;
 }
 header {
-    padding-bottom: 30px;
+    padding-bottom: 5px;
 }
 
 h1 {
@@ -14,8 +14,8 @@ h1 {
 }
 
 main {
-    margin-top: 50px;
-    margin-bottom: 80px;
+    margin-top: 5px;
+    margin-bottom: 10px;
 }
 
 h2 {
