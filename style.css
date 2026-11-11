@@ -91,3 +91,24 @@ a:hover {
 html {
     scroll-behavior: smooth;
 }
+.index-archives {
+    list-style: decimal-leading-zero;
+    padding-left: 35px;
+}
+
+.index-archives li {
+    padding-left: 10px;
+    margin-bottom: 18px;
+}
+
+.index-archives .annee {
+    display: inline-block;
+    width: 70px;
+}
+
+.index-archives .statut {
+    display: inline-block;
+    margin-left: 20px;
+    font-size: 12px;
+    color: #595650;
+}
