@@ -10,6 +10,7 @@ body {
     display: flex;
     flex-direction: column;
 }
+
 header {
     padding-bottom: 5px;
 }
@@ -51,6 +52,7 @@ a {
 a:hover {
     text-decoration: none;
 }
+
 .illustration {
     margin: 40px 0;
     max-width: 800px;
@@ -66,22 +68,29 @@ a:hover {
     margin-top: 10px;
     font-size: 12px;
 }
+
 .sommaire {
-    margin-bottom: 50px;
-    position : sticky;
-    top: 40px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: #f2efe8;
+    margin-bottom: 20px;
+    padding: 12px 0;
 }
 
 .sommaire ul {
+    display: flex;
+    gap: 24px;
     list-style: none;
-    padding-left: 0;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
 }
 
-.page-projet {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    gap: 60px;
-    align-items: start;
+.sommaire li {
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin: 0;
 }
 
 .page-projet article {
@@ -91,15 +100,17 @@ a:hover {
 
 .page-projet article h2 {
     margin-top: 40px;
-    scroll-margin-top: 40px;
+    scroll-margin-top: 80px;
 }
 
 .page-projet article h2:first-child {
     margin-top: 0;
 }
+
 html {
     scroll-behavior: smooth;
 }
+
 .index-archives {
     list-style: decimal-leading-zero;
     padding-left: 35px;
@@ -120,4 +131,32 @@ html {
     margin-left: 20px;
     font-size: 12px;
     color: #595650;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 24px 20px 16px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    #recherche-archives {
+        display: block;
+        width: 100%;
+        max-width: 280px;
+        box-sizing: border-box;
+        margin-top: 6px;
+    }
+
+    .index-archives .annee {
+        display: block;
+        width: auto;
+    }
+
+    .index-archives .statut {
+        display: block;
+        margin-left: 0;
+    }
 }

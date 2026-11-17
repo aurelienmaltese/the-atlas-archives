@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Commande moteur sur FPGA - The Atlas Archives</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html">← Retour à l’index</a>
+        <h1>Commande moteur sur FPGA</h1>
+        <p>Électronique numérique . Systèmes embarqués . 2026</p>
+    </header>
+    <nav class="sommaire" aria-label="Sommaire du projet">
+        <ul>
+            <li><a href="#objectif">Objectif</a></li>
+            <li><a href="#commande-moteur">Commande du moteur</a></li>
+        </ul>
+    </nav>
+    <main class="page-projet">
+        <article>
+            <h2 id="objectif">Objectif</h2>
+            <p>
+                J’ai développé sur FPGA une commande moteur qui permet
+                d’activer la sortie, de choisir le sens de rotation et de
+                régler le rapport cyclique d’un signal PWM à 16 kHz.
+            </p>
+
+            <h2 id="commande-moteur">Commande du moteur</h2>
+            <p>La commande est codée dans un registre de 14 bits.</p>
+            <ul>
+                <li>Le bit 13 active la commande.</li>
+                <li>Le bit 12 sélectionne le sens de rotation.</li>
+                <li>Les bits 11 à 0 règlent le rapport cyclique du PWM.</li>
+            </ul>
+        </article>
+    </main>
+
+    <footer>
+        <p>The Atlas Archives — Projet en cours</p>
+    </footer>
+</body>
+</html>
