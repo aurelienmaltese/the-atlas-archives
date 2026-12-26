@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contrôle-commande — The Atlas Archives</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html">← Retour à l’index</a>
+
+        <h1>Contrôle-commande d’un moteur</h1>
+
+        <p>
+            Polytech Paris-Saclay · Cycle ingénieur, quatrième année
+            · Travaux pratiques en binôme
+        </p>
+
+        <p>
+            Modélisation, simulation et identification expérimentale
+            d’un servomécanisme à moteur à courant continu.
+        </p>
+    </header>
+
+    <nav class="sommaire" aria-label="Sommaire du projet">
+        <ul>
+            <li><a href="#matiere">La matière</a></li>
+            <li><a href="#systeme">Système étudié</a></li>
+            <li><a href="#simulation">Modélisation et simulation</a></li>
+            <li><a href="#essais">Essais expérimentaux</a></li>
+            <li><a href="#bilan">Bilan</a></li>
+            <li><a href="#documents">Comptes rendus</a></li>
+        </ul>
+    </nav>
+
+    <main class="page-projet">
+        <article>
+            <h2 id="matiere">Comprendre le contrôle-commande</h2>
+
+            <p>
+                Le contrôle-commande consiste à étudier le comportement
+                d’un système et à définir comment agir sur lui pour
+                obtenir le fonctionnement souhaité. Dans le cas d’un
+                moteur, il peut s’agir de maîtriser sa vitesse ou sa
+                position malgré les variations de charge.
+            </p>
+
+            <p>
+                Ces deux travaux pratiques portent sur les étapes de
+                modélisation et de caractérisation qui préparent la
+                conception d’une commande. L’objectif était de relier
+                les équations physiques du moteur à son comportement
+                simulé, puis aux mesures réalisées sur un banc.
+            </p>
+
+            <h2 id="systeme">Le système étudié</h2>
+
+            <p>
+                Le banc comporte un moteur à courant continu associé
+                à un réducteur et à une génératrice électrique. Une
+                résistance raccordée à la génératrice permet de faire
+                varier le freinage électromagnétique appliqué au moteur.
+            </p>
+
+            <ul>
+                <li>
+                    Une génératrice tachymétrique fournit une tension
+                    proportionnelle à la vitesse de rotation.
+                </li>
+                <li>
+                    Un potentiomètre mesure la position angulaire
+                    en sortie du réducteur.
+                </li>
+                <li>
+                    Un amplificateur de puissance alimente le moteur.
+                </li>
+                <li>
+                    Une carte dSPACE DS1104 assure l’acquisition des
+                    signaux et l’exécution du modèle en temps réel.
+                </li>
+            </ul>
+
+            <h2 id="simulation">TP1 — Modélisation et simulation</h2>
+
+            <p>
+                Nous avons étudié les équations électriques et mécaniques
+                du servomécanisme pour exprimer les relations entre
+                la tension appliquée au moteur, sa vitesse et sa position.
+                Ces relations ont été représentées sous forme de
+                fonctions de transfert.
+            </p>
+
+            <p>
+                L’analyse des pôles du modèle a permis de distinguer
+                une dynamique rapide et une dynamique plus lente.
+                Nous avons étudié une approximation du premier ordre,
+                puis comparé son comportement à celui du modèle complet.
+            </p>
+
+            <p>
+                Avec MATLAB et Simulink, nous avons ensuite analysé
+                les réponses temporelles et les diagrammes de Bode,
+                qui décrivent la réponse du système selon la fréquence.
+                Plusieurs simulations ont permis d’examiner l’influence
+                des frottements, du couple résistant et de la résistance
+                de charge.
+            </p>
+
+            <ul>
+                <li>Étude des équations du système électromécanique.</li>
+                <li>Manipulation de fonctions de transfert.</li>
+                <li>Analyse des pôles et simplification du modèle.</li>
+                <li>Comparaison des réponses temporelles et fréquentielles.</li>
+                <li>Étude de sensibilité aux paramètres physiques.</li>
+            </ul>
+
+            <h2 id="essais">TP2 — Identification expérimentale</h2>
+
+            <p>
+                Le second TP prolonge l’étude dans le cas où la
+                génératrice est en circuit ouvert. Nous avons comparé
+                les diagrammes de Bode du modèle complet et du modèle
+                simplifié pour observer le domaine de validité de
+                l’approximation.
+            </p>
+
+            <p>
+                Nous avons ensuite configuré un modèle Simulink pour
+                la carte dSPACE, puis utilisé ControlDesk pour piloter
+                l’expérience, régler les paramètres et visualiser
+                les signaux en temps réel.
+            </p>
+
+            <p>
+                Les mesures ont été enregistrées au format MAT puis
+                exploitées dans MATLAB. À partir de la réponse à un
+                échelon de commande, nous avons estimé le gain statique
+                et la constante de temps du système.
+            </p>
+
+            <ul>
+                <li>Configuration d’une expérience sur un banc moteur.</li>
+                <li>Mise en œuvre de la chaîne Simulink, dSPACE et ControlDesk.</li>
+                <li>Acquisition et exploitation de mesures.</li>
+                <li>Identification d’un modèle du premier ordre.</li>
+            </ul>
+
+            <h2 id="bilan">Résultats et compétences mobilisées</h2>
+
+            <p>
+                La comparaison fréquentielle montre que le modèle du
+                premier ordre représente le comportement à basse
+                fréquence. À plus haute fréquence, l’influence du
+                second pôle devient visible et les deux modèles
+                s’écartent.
+            </p>
+
+            <p>
+                Lors de l’identification expérimentale du second TP,
+                nous avons relevé un gain statique d’environ 0,98
+                entre les tensions de commande et de mesure, ainsi
+                qu’une constante de temps d’environ 33 ms.
+                Le calcul théorique présenté dans le compte rendu
+                donnait environ 9,6 ms. Cet écart rappelle l’importance
+                de confronter les hypothèses du modèle aux mesures.
+            </p>
+
+            <p>
+                Ce travail m’a permis de pratiquer une démarche reliant
+                modélisation physique, simulation numérique et
+                expérimentation. Il a également mobilisé l’analyse
+                de courbes, l’interprétation des écarts et la rédaction
+                technique en binôme.
+            </p>
+
+            <p>
+                <strong>Outils utilisés</strong> —
+                MATLAB, Simulink, dSPACE DS1104 et ControlDesk.
+            </p>
+
+            <h2 id="documents">Consulter les comptes rendus</h2>
+
+            <ul>
+                <li>
+                    <a href="documents/controle-commande-tp1.pdf">
+                        TP1 — Modélisation et simulation du servomécanisme (PDF)
+                    </a>
+                </li>
+                <li>
+                    <a href="documents/controle-commande-tp2.pdf">
+                        TP2 — Simulation et identification expérimentale (PDF)
+                    </a>
+                </li>
+            </ul>
+        </article>
+    </main>
+
+    <footer>
+        <p>The Atlas Archives — Travaux universitaires</p>
+    </footer>
+</body>
+</html>
