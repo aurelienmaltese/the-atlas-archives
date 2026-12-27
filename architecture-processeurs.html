@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Architecture des processeurs — The Atlas Archives</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html">← Retour à l’index</a>
+
+        <h1>Architecture des processeurs</h1>
+
+        <p>
+            Polytech Paris-Saclay · Quatrième année · 2024–2025
+            · Travaux pratiques en binôme
+        </p>
+
+        <p>
+            Optimisation d’un affichage graphique en C sur un
+            processeur Nios II intégré dans un FPGA.
+        </p>
+    </header>
+
+    <nav class="sommaire" aria-label="Sommaire du projet">
+        <ul>
+            <li><a href="#contexte">Contexte</a></li>
+            <li><a href="#systeme">Système étudié</a></li>
+            <li><a href="#travaux">Travaux réalisés</a></li>
+            <li><a href="#resultats">Résultats</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="#documents">Documents</a></li>
+        </ul>
+    </nav>
+
+    <main class="page-projet">
+        <article>
+            <h2 id="contexte">Comprendre l’architecture des processeurs</h2>
+
+            <p>
+                L’architecture des processeurs étudie la manière dont
+                un processeur exécute les instructions et échange
+                des données avec la mémoire et les périphériques.
+                Elle permet notamment de comprendre pourquoi deux
+                programmes produisant le même résultat peuvent avoir
+                des performances différentes.
+            </p>
+
+            <p>
+                Ce TP consistait à afficher un rectangle de couleur
+                sur un écran, puis à réduire le nombre de cycles
+                d’horloge nécessaires à son dessin. L’objectif était
+                de mesurer l’influence de l’organisation du code
+                et des accès mémoire sur les performances.
+            </p>
+
+            <h2 id="systeme">Un système graphique sur FPGA</h2>
+
+            <p>
+                Le système repose sur une carte DE1 et un processeur
+                Nios II, implémenté dans le FPGA. Un programme en C
+                écrit les pixels dans une mémoire SDRAM. La chaîne
+                d’affichage relit cette mémoire pour alimenter
+                un écran TFT de 800 × 480 pixels.
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Processeur Nios II</strong> —
+                    exécution du programme de dessin en C.
+                </li>
+                <li>
+                    <strong>Mémoire SDRAM</strong> —
+                    stockage des pixels de l’image.
+                </li>
+                <li>
+                    <strong>Bus Avalon</strong> —
+                    échanges entre les composants du système.
+                </li>
+                <li>
+                    <strong>Pixels RVB 5:6:5</strong> —
+                    représentation de chaque couleur sur 16 bits.
+                </li>
+                <li>
+                    <strong>Mesure des cycles</strong> —
+                    évaluation du coût d’exécution du dessin.
+                </li>
+            </ul>
+
+            <h2 id="travaux">Optimiser le programme de dessin</h2>
+
+            <p>
+                Nous avons étudié plusieurs versions d’une fonction
+                de remplissage de rectangle. Chaque version produit
+                la même image, avec une organisation différente
+                des écritures dans la mémoire.
+            </p>
+
+            <h3>Déroulage des boucles</h3>
+
+            <p>
+                Une boucle répète une série d’instructions pour
+                parcourir les pixels du rectangle. Le déroulage
+                consiste à traiter plusieurs pixels dans une même
+                itération afin de réduire la fréquence des opérations
+                de contrôle de la boucle.
+            </p>
+
+            <p>
+                Nous avons comparé des versions traitant 1, 2, 4,
+                8, 16 et 32 pixels par itération. Pour chaque version,
+                nous avons relevé plusieurs mesures et calculé
+                une moyenne ainsi qu’un écart-type.
+            </p>
+
+            <h3>Exploiter les écritures sur 32 bits</h3>
+
+            <p>
+                Chaque pixel occupe 16 bits, tandis que le processeur
+                manipule des mots de 32 bits. Nous avons adapté
+                le programme pour regrouper deux pixels de même
+                couleur dans un mot de 32 bits et les écrire
+                ensemble.
+            </p>
+
+            <p>
+                Cette adaptation a été appliquée à la version
+                déroulée sur 16 pixels. Elle permet de réduire
+                le nombre d’opérations d’écriture effectuées
+                par le programme.
+            </p>
+
+            <h2 id="resultats">Mesurer les performances</h2>
+
+            <p>
+                La métrique utilisée est le nombre de cycles
+                d’horloge par pixel, ou CPP. Une valeur plus faible
+                correspond à un coût d’exécution inférieur pour
+                le dessin d’un pixel.
+            </p>
+
+            <ul>
+                <li>
+                    Version rect1 — environ
+                    <strong>33,88 cycles par pixel</strong>.
+                </li>
+                <li>
+                    Déroulage sur 2 pixels — environ
+                    <strong>16,85 cycles par pixel</strong>.
+                </li>
+                <li>
+                    Déroulage sur 4 pixels — environ
+                    <strong>15,24 cycles par pixel</strong>.
+                </li>
+                <li>
+                    Déroulage sur 8 pixels — environ
+                    <strong>14,33 cycles par pixel</strong>.
+                </li>
+                <li>
+                    Déroulage sur 16 pixels — environ
+                    <strong>13,93 cycles par pixel</strong>.
+                </li>
+                <li>
+                    Déroulage sur 32 pixels — environ
+                    <strong>15,39 cycles par pixel</strong>.
+                </li>
+                <li>
+                    Déroulage sur 16 pixels et écritures sur 32 bits —
+                    environ <strong>9,94 cycles par pixel</strong>.
+                </li>
+            </ul>
+
+            <p>
+                Parmi les facteurs de déroulage testés, la version
+                sur 16 pixels présente le meilleur résultat.
+                Passer à 32 pixels augmente le coût mesuré.
+                Ces essais montrent l’intérêt de comparer plusieurs
+                configurations pour choisir une optimisation.
+            </p>
+
+            <p>
+                Le regroupement des pixels dans des écritures
+                sur 32 bits réduit ensuite le coût d’environ
+                <strong>29 %</strong> par rapport à la version
+                déroulée sur 16 pixels utilisant des écritures
+                sur 16 bits.
+            </p>
+
+            <h2 id="competences">Compétences mobilisées</h2>
+
+            <ul>
+                <li>
+                    Programmation embarquée en C et manipulation
+                    de pointeurs.
+                </li>
+                <li>
+                    Compréhension d’une mémoire d’image et
+                    de l’adressage des pixels.
+                </li>
+                <li>
+                    Adaptation des accès mémoire à la largeur
+                    des données manipulées par le processeur.
+                </li>
+                <li>
+                    Optimisation de boucles et comparaison
+                    de plusieurs implémentations.
+                </li>
+                <li>
+                    Mesure des performances et exploitation
+                    statistique des relevés.
+                </li>
+                <li>
+                    Analyse du fonctionnement d’un système
+                    associant processeur, FPGA et périphériques.
+                </li>
+            </ul>
+
+            <p>
+                Ce travail m’a permis de relier des choix de
+                programmation au fonctionnement du matériel.
+                Il m’a également appris à appuyer une optimisation
+                sur des mesures reproductibles et à comparer
+                les gains obtenus.
+            </p>
+
+            <p>
+                <strong>Environnement technique</strong> —
+                langage C, processeur Nios II, carte FPGA DE1,
+                mémoire SDRAM, bus Avalon et écran TFT.
+            </p>
+
+            <h2 id="documents">Consulter les documents</h2>
+
+            <ul>
+                <li>
+                    <a href="documents/architecture-compte-rendu.pdf">
+                        Compte rendu du TP d’architecture (PDF)
+                    </a>
+                </li>
+                <li>
+                    <a href="documents/architecture-mesures.pdf">
+                        Relevés de performances et graphique (PDF)
+                    </a>
+                </li>
+            </ul>
+        </article>
+    </main>
+
+    <footer>
+        <p>The Atlas Archives — Travaux universitaires</p>
+    </footer>
+</body>
+</html>
