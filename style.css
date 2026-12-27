@@ -123,7 +123,8 @@ html {
 
 .index-archives .annee {
     display: inline-block;
-    width: 70px;
+    width: 110px;
+    white-space: nowrap;
 }
 
 .index-archives .statut {
@@ -131,6 +132,33 @@ html {
     margin-left: 20px;
     font-size: 12px;
     color: #595650;
+}
+
+.filtres-archives {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.filtres-archives legend {
+    padding: 0;
+    margin-bottom: 10px;
+}
+
+.filtres-archives label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.filtres-archives input {
+    margin: 0;
+    accent-color: #202020;
 }
 
 @media (max-width: 640px) {

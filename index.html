@@ -28,16 +28,50 @@
         </label>
         <input id="recherche-archives" type="search">
 
+        <fieldset class="filtres-archives">
+            <legend>Afficher les projets</legend>
+
+            <label>
+                <input
+                    type="checkbox"
+                    name="statut"
+                    value="en-cours"
+                    checked
+                >
+                En cours
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    name="statut"
+                    value="termine"
+                    checked
+                >
+                Terminés
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    name="statut"
+                    value="a-venir"
+                    checked
+                >
+                À venir
+            </label>
+        </fieldset>
+
         <ol class="index-archives">
-            <li>
-                <span class="annee">2025-2026</span>
+            <li data-statut="en-cours">
+                <span class="annee">2025–2026</span>
                 <a href="compost.html">
                     Suivi du compost — Instrumentation
                 </a>
                 <span class="statut">En cours</span>
             </li>
 
-            <li>
+            <li data-statut="a-venir">
                 <span class="annee">0000</span>
                 <a href="fpga.html">
                     Commande moteur sur FPGA — Électronique numérique
@@ -45,15 +79,15 @@
                 <span class="statut">À venir</span>
             </li>
 
-            <li>
-                <span class="annee">2024-2025</span>
+            <li data-statut="termine">
+                <span class="annee">2024–2025</span>
                 <a href="controle-commande.html">
                     Contrôle-commande — Étude d’un moteur à courant continu
                 </a>
                 <span class="statut">Terminé</span>
             </li>
 
-            <li>
+            <li data-statut="en-cours">
                 <span class="annee">2026</span>
                 <a href="atlas.html">
                     The Atlas Archives — Développement web
